@@ -1,6 +1,6 @@
-# Case Study 02 — Cohort Engagement & Segmentation
+# Case Study 02: Cohort Engagement & Segmentation
 
-**Question:** *We have 20K e-commerce users — who are our power users, who's about to churn, and who deserves a re-engagement push?*
+**Question:** *We have 20K e-commerce users. Who are our power users, who's about to churn, and who deserves a re-engagement push?*
 
 ## TL;DR
 
@@ -16,7 +16,7 @@ Combine **RFM** (interpretable, ops-friendly) with **k-means on engagement featu
 | Scales to many features | ⚠️ 3 dims is the practical limit | ✅ Easily 10+ |
 | Stable across re-runs | ✅ Deterministic | ⚠️ k-means initialization noise |
 
-**Use both.** RFM is the segment definition you ship to lifecycle marketing tomorrow. K-means is the validation layer — if your "champions" RFM segment splits cleanly into one k-means cluster, you have a real segment. If it splits across 3 clusters, your RFM thresholds are wrong.
+**Use both.** RFM is the segment definition you ship to lifecycle marketing tomorrow. K-means is the validation layer. If your "champions" RFM segment splits cleanly into one k-means cluster, you have a real segment. If it splits across 3 clusters, your RFM thresholds are wrong.
 
 ## Method
 
@@ -26,10 +26,10 @@ For each purchaser:
 - **F**requency: total purchases
 - **M**onetary: total revenue
 
-Each scored into quintiles (NTILE 1–5) → 3-digit segment code (`555` = champion, `111` = lost).
+Each scored into quintiles (NTILE 1-5) → 3-digit segment code (`555` = champion, `111` = lost).
 
 ### 2. Power-user curve (`sql/02_power_user_curve.sql`)
-For each active user, count distinct active days in the trailing 28-day window. The histogram is the **product's heartbeat** — the standard "L7/L28" Sean Ellis chart. We want a tail at L ≥ 20.
+For each active user, count distinct active days in the trailing 28-day window. The histogram is the product's heartbeat: the standard "L7/L28" Sean Ellis chart. We want a tail at L ≥ 20.
 
 ### 3. Revenue concentration (`sql/03_revenue_concentration.sql`)
 Decile users by lifetime revenue; compute each decile's share + cumulative %. Drives the strategic question: *do we optimize for top-decile retention, or expand the funnel?*
@@ -63,15 +63,15 @@ Bottom five deciles combined contribute <15%.
 
 === K-means engagement segmentation (k=4) ===
 Four clusters separate cleanly into:
-  power_users      — top-revenue cluster, 5-10% of users, most purchases
-  engaged_buyers   — >=1 purchase, moderate activity
-  active_browsers  — >=5 active days, no purchase
-  casual_visitors  — light single-session users, majority of the base
+  power_users     : top-revenue cluster, 5-10% of users, most purchases
+  engaged_buyers  : >=1 purchase, moderate activity
+  active_browsers : >=5 active days, no purchase
+  casual_visitors : light single-session users, majority of the base
 ```
 
 ## Limitations & what I'd do next
 
-1. **K-means assumes spherical clusters in standardized space.** Engagement data is heavy-tailed; **Gaussian Mixture** or **HDBSCAN** often produce more interpretable groups, especially for the long tail of power users.
+1. **K-means assumes spherical clusters in standardized space.** Engagement data is heavy-tailed; Gaussian Mixture or HDBSCAN often produce more interpretable groups, especially for the long tail of power users.
 2. **No time dimension.** RFM-T (adding tenure) or recency-trajectory features (e.g., "is recency improving or worsening?") capture lifecycle stage better than a snapshot.
 3. **No churn prediction.** The natural follow-up: predict 28-day churn per cluster, then run a retention experiment targeting the highest-risk-yet-recoverable cluster (causal_inference_playbook case 01 stack: variance-reduce with CUPED).
 4. **Validate k.** A real shipped segmentation would justify k via silhouette score + business stakeholder review, not just `k=4` for narrative convenience.
@@ -79,7 +79,7 @@ Four clusters separate cleanly into:
 
 ## References
 
-- Hughes, A. (1994). *Strategic Database Marketing.* — original RFM
-- Fader, P., Hardie, B. (2009). *Probability Models for Customer-Base Analysis.* — BG/NBD CLV
-- Ellis, S. — "Power User Curve" (Substack/posts)
-- Reichheld, F. — *The Loyalty Effect*
+- Hughes, A. (1994). *Strategic Database Marketing.* (Original RFM.)
+- Fader, P., Hardie, B. (2009). *Probability Models for Customer-Base Analysis.* (BG/NBD CLV.)
+- Ellis, S. "Power User Curve" (Substack/posts)
+- Reichheld, F. *The Loyalty Effect*

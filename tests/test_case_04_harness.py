@@ -1,4 +1,4 @@
-"""Case 04: harness logic -- agent loop, reconciliation, grading, replay validation, memo lint.
+"""Case 04: harness logic (agent loop, reconciliation, grading, replay validation, memo lint).
 
 Scripted runners here exist to test the harness. They are not models and their scores are
 not results.

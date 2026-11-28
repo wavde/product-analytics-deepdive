@@ -73,7 +73,7 @@ def main() -> None:
     panel_funnel(axes[0])
     panel_retention(axes[1])
     panel_segments(axes[2])
-    fig.suptitle("product-analytics-deepdive — funnel, retention, and segmentation",
+    fig.suptitle("product-analytics-deepdive: funnel, retention, and segmentation",
                  fontsize=13, y=1.03)
     fig.tight_layout()
     fig.savefig(OUT, dpi=140, bbox_inches="tight")

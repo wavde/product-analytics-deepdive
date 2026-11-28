@@ -1,4 +1,4 @@
-"""Case 04: Copilot-agent runs -- blind bundles, the analyst tool, log import and validation.
+"""Case 04: Copilot-agent runs. Blind bundles, the analyst tool, log import and validation.
 
 Tool commands here are scripted to test the plumbing; they are not model results.
 """

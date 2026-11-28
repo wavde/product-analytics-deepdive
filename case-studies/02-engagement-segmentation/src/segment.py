@@ -74,7 +74,7 @@ def fit_kmeans(
 
 
 def cluster_summary(labelled: pd.DataFrame) -> pd.DataFrame:
-    """Per-cluster mean of each feature and user count -- the table you'd put in a deck."""
+    """Per-cluster mean of each feature and user count: the table you'd put in a deck."""
     cols = ["views_28d", "active_days_28d", "purchase_count", "revenue_cents"]
     summary = (
         labelled.groupby("cluster")[cols].mean().round(2)

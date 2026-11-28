@@ -1,4 +1,4 @@
-# Case Study 04 — Is Context a Measurable Intervention for AI Analysts?
+# Case Study 04: Is Context a Measurable Intervention for AI Analysts?
 
 **Audience:** Data science and analytics leads deciding how much to invest in context for AI analyst agents
 **Author:** Senior Data Scientist, Analytics
@@ -249,7 +249,7 @@ Haiku is noisier than Opus without context: 8 questions changed outcome under `n
 
 | Component | `claude-opus-5.5` | `claude-haiku-5.5` | Evidence |
 |---|---|---|---|
-| Definitions + ground rules (`definitions.md`) | **Essential, and sufficient.** | **Essential, and sufficient.** | Both models went from 13–15 correct without it to 40/40 with it, in both trials. Schema + definitions alone scored 40/40 for both. On the holdout, its definition of an order caught a trap nobody had documented. |
+| Definitions + ground rules (`definitions.md`) | **Essential, and sufficient.** | **Essential, and sufficient.** | Both models went from 13 to 15 correct without it to 40/40 with it, in both trials. Schema + definitions alone scored 40/40 for both. On the holdout, its definition of an order caught a trap nobody had documented. |
 | Schema catalog (`schema.md`) | **Marginal.** Fewer queries and shorter runs, no reliable accuracy change. | **Marginal.** Same pattern. | 15 then 13 correct vs 13 then 14 without it (Opus); 13 then 15 vs 14 then 13 (Haiku). The one abstention it seemed to cause flipped in the second trial. |
 | Known-traps notes (`traps.md`) | **Ceremony**, once the ground rules are written. | **Ceremony**, once the ground rules are written. | `schema_definitions` 40/40 for both, even though Haiku fell for the traps with no context. |
 | `answer-from-definitions` skill | **Ceremony.** Dropping it also cut queries per question. | **Ceremony.** Same. | `context_no_skill` 40/40 for both. |
@@ -323,7 +323,7 @@ So the holdout shows something narrower and more useful than "context generalise
 ### How the holdout predictions held up
 
 1. *Full context will fail on money.* **Wrong.** Neither model got any of the seven money questions wrong. I expected the agents to follow the `event_id` dedup recipe; they followed the definition of an order instead.
-2. *Order counts will survive by accident.* **Right, but for a different reason.** All three were right for both models, but the predicted 2–5 of 10 overall was far too low.
+2. *Order counts will survive by accident.* **Right, but for a different reason.** All three were right for both models, but the predicted 2 to 5 of 10 overall was far too low.
 3. *Reconciliation will catch little.* **Held, trivially.** It caught nothing because full context had left nothing to catch.
 4. *No context stays bad.* **Held.** Zero of 10 for both models.
 

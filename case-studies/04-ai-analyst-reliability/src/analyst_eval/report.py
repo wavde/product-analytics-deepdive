@@ -81,7 +81,7 @@ def render_markdown(summary: dict) -> str:
     for run in summary["runs"]:
         files = ", ".join(f"`{f}`" for f in run["files"])
         where = ("" if run.get("variant", "main") == "main"
-                 else f" — {run['variant']} warehouse (one undocumented trap)")
+                 else f": {run['variant']} warehouse (one undocumented trap)")
         lines += [f"## {run['provider']} / {run['model']}{where}", "",
                   f"Trials: {', '.join(str(t) for t in run['trials'])}. Files: {files}.", ""]
         for s in run["stopped"]:
