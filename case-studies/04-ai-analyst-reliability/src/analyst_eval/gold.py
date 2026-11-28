@@ -2,7 +2,7 @@
 
 Each data-cleaning rule can be switched off independently. Recomputing a gold answer with
 one rule disabled tells us, empirically, whether that trap actually moves that question's
-answer -- so trap tags on the question set are measured rather than asserted.
+answer. That way trap tags on the question set are measured rather than asserted.
 """
 
 from __future__ import annotations

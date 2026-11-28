@@ -1,6 +1,6 @@
 """Evidence for the case README: every number in the memo's cited sections comes from here.
 
-Built deterministically from the warehouse and the answer key -- no model output. Each
+Built deterministically from the warehouse and the answer key, with no model output. Each
 entry records the value, how it was computed, and which checks it passed, following the
 cited-memo skill.
 """

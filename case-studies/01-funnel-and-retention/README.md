@@ -1,4 +1,4 @@
-# Case Study 01 — Funnel Conversion + Cohort Retention
+# Case Study 01: Funnel Conversion + Cohort Retention
 
 **Dataset:** Simulated 3-month e-commerce event log (20,000 users, ~hundreds of thousands of events), generated locally.
 **Tools:** DuckDB (local SQL engine with window functions), Python (pandas).
@@ -7,15 +7,15 @@
 
 With `seed=7` (default):
 - Overall view → purchase conversion is **~13.5%**, dominated by the 65% drop-off between "view" and "add to cart".
-- **Mobile converts ~35% worse than desktop** at the cart step — the biggest addressable opportunity.
+- **Mobile converts ~35% worse than desktop** at the cart step. That's the biggest addressable opportunity.
 - Weekly retention follows a power-law decay: **~40% at W+1, ~15% at W+4, ~8% by W+11**, with heavy-tailed "power user" cohorts accounting for most long-term revenue.
 
 ## Business framing
 
 If you were a DS partnered with a PM running this storefront, the two natural questions are:
 
-1. **"Where in the funnel should we focus product investment?"** — answered by the funnel + device split.
-2. **"Is our product growing or just refilling a leaky bucket?"** — answered by cohort retention curves.
+1. **"Where in the funnel should we focus product investment?"** The funnel + device split answers this.
+2. **"Is our product growing or just refilling a leaky bucket?"** Cohort retention curves answer this.
 
 This case study is the 2-hour version of what you'd expect to turn in on day 1 of a new role.
 
@@ -39,7 +39,7 @@ Everything is deterministic (seed=7). CI runs both steps end-to-end.
 
 Each query uses:
 - Conditional aggregation (`COUNT(*) FILTER (WHERE ...)`)
-- The "ordering constraint" pattern — step N's timestamp must exceed step N-1's — which is the most common interview-pitfall in funnel SQL.
+- The "ordering constraint" pattern (step N's timestamp must exceed step N-1's), which is the most common interview pitfall in funnel SQL.
 
 ## Methodology notes
 

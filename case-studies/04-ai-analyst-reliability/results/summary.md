@@ -54,7 +54,7 @@ Accuracy by trap (questions where the trap is live):
 | timezone | 0.0% | 0.0% | 100.0% | 100.0% | 100.0% | 100.0% |
 | units | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
 
-## github-copilot / claude-haiku-5.5 — holdout warehouse (one undocumented trap)
+## github-copilot / claude-haiku-5.5: holdout warehouse (one undocumented trap)
 
 Trials: 0. Files: `holdout_github-copilot_claude-haiku-5.5.jsonl`.
 
@@ -77,7 +77,7 @@ Accuracy by trap (questions where the trap is live):
 | system_events | 0.0% | 100.0% | 100.0% |
 | timezone | 0.0% | 100.0% | 100.0% |
 
-## github-copilot / claude-opus-5.5 — holdout warehouse (one undocumented trap)
+## github-copilot / claude-opus-5.5: holdout warehouse (one undocumented trap)
 
 Trials: 0. Files: `holdout_github-copilot_claude-opus-5.5.jsonl`.
 
