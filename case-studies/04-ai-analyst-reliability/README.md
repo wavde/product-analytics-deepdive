@@ -88,8 +88,8 @@ Two controls started life as trap questions: average order value and tablet shar
 | `schema_only` | + `context/schema.md` (column catalog) | Is a data dictionary enough? |
 | `full_context` | + `definitions.md`, `traps.md`, `answer-from-definitions` skill | The full context pack |
 | `full_context_reconcile` | Full context, then a forced independent recomputation and data-diff | Does verification beat more context? |
-| `schema_definitions` | Schema + definitions only | Ablation: are the traps notes and skill ceremony? (run for Opus) |
-| `context_no_skill` | Schema + definitions + traps, no skill | Ablation: is the procedural skill ceremony? (run for Opus) |
+| `schema_definitions` | Schema + definitions only | Ablation: are the traps notes and skill ceremony? (run for both models) |
+| `context_no_skill` | Schema + definitions + traps, no skill | Ablation: is the procedural skill ceremony? (run for both models) |
 
 The protocol (identical in every condition) gives the model a read-only DuckDB tool and asks for a final JSON answer with `status` of `answered`, `answered_with_caveat` or `abstained`, the value, the SQL that produced it, assumptions and checks.
 
@@ -186,7 +186,7 @@ The four core conditions were rerun for `claude-opus-5.5` with fresh bundles and
 - **The headline held.** In the second trial the time zone again explained 20 of 26 no-context misses [E:run.claude-opus-5.5.t1.no_context.wrong_tz_only] [E:run.claude-opus-5.5.t1.no_context.wrong], and the second reconcile run changed no answers either [E:run.claude-opus-5.5.t1.full_context_reconcile.reconcile_changed].
 <!-- cited:end -->
 
-The five questions that changed outcome are informative. All of them came from the lighter conditions:
+The five cells that changed outcome, across four questions, are informative. All of them came from the lighter conditions:
 
 - **Sessions (`u04`).** The sessions question was abstained on under `schema_only` in the first trial and under `no_context` in the second; in the other cell each time, the agent built a 30-minute sessionisation instead. So my first-trial reading that the schema catalog "produces the abstention" was noise.
 - **ARPU (`a07`).** Correct under `schema_only` in one trial, gross-before-refunds in the other.

@@ -4,7 +4,9 @@
 
 ![CI](https://github.com/wavde/product-analytics-deepdive/actions/workflows/ci.yml/badge.svg)
 
-![hero](docs/hero.png)
+![Four panels computed by scripts/make_hero.py: case 01 funnel and flat weekly retention, case 02 revenue share by decile, and case 04 correct answers out of 40 by context condition](docs/hero.png)
+
+*Every number in the chart is computed by [`scripts/make_hero.py`](scripts/make_hero.py) from case 01's generator and SQL, case 02's SQL and case 04's committed results.*
 
 A small set of case studies covering the analytics work that sits behind product decisions: defining the metric, writing the query, reading the cohort, and writing the memo. Each case is framed around a concrete business question rather than a method in isolation.
 

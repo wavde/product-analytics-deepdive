@@ -4,7 +4,7 @@
 
 ## TL;DR
 
-Combine **RFM** (interpretable, ops-friendly) with **k-means on engagement features** (data-driven, captures non-linear groupings) for a defensible segmentation. Top revenue decile drives ~32% of total revenue; the L-28 power-user curve has a clear bimodal shape (one-time visitors vs. weekly returners), and k=4 cleanly separates *casual visitors / active browsers / engaged buyers / power users*.
+Combine **RFM** (interpretable, ops-friendly) with **k-means on engagement features** (data-driven, captures non-linear groupings) for a defensible segmentation. Top revenue decile drives ~32% of total revenue. The L-28 power-user curve is not bimodal: it falls steadily from 8.7% of active users at L=1 to 0.02% at L=28, with only 4.2% at L ≥ 20. With k=4, k-means finds one small power-user cluster, two buyer clusters that differ mostly in how active they are (the naming heuristic calls both *engaged buyers*), and a large *casual visitors* cluster. No cluster gets the *active browsers* name.
 
 ## Why two methods, not one
 
@@ -58,16 +58,21 @@ With `seed=7` (default), the output has the shape below. Exact decile rows are i
 ```
 === 03_revenue_concentration.sql ===
 Top decile contributes ~32% of revenue.
-Top three deciles contribute ~65-75% cumulative.
-Bottom five deciles combined contribute <15%.
+Top three deciles contribute ~65% cumulative.
+Bottom five deciles combined contribute ~17%.
 
 === K-means engagement segmentation (k=4) ===
-Four clusters separate cleanly into:
-  power_users     : top-revenue cluster, 5-10% of users, most purchases
-  engaged_buyers  : >=1 purchase, moderate activity
-  active_browsers : >=5 active days, no purchase
-  casual_visitors : light single-session users, majority of the base
+The naming heuristic labels the four clusters (18,574 active users):
+  power_users     : 851 users (4.6%), top revenue, ~20 active days, ~6.3 purchases
+  engaged_buyers  : 3,135 users (16.9%), ~15 active days, ~3.3 purchases
+  engaged_buyers  : 6,043 users (32.5%), ~9 active days, ~1.4 purchases
+  casual_visitors : 8,545 users (46.0%, the largest group but not a majority),
+                    ~3.4 active days, ~0.3 purchases
+No cluster is labelled active_browsers: three clusters average >= 1 purchase,
+and the fourth averages under 5 active days.
 ```
+
+The feature query orders users by `user_id`, so k-means sees the same input order and these numbers are stable from run to run.
 
 ## Limitations & what I'd do next
 
