@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import duckdb
+import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 CASE_01 = ROOT / "case-studies" / "01-funnel-and-retention"
@@ -49,6 +50,33 @@ def test_case_02_end_to_end():
     summary = label_clusters(cluster_summary(labelled))
     assert len(summary) == 4
     assert summary["n_users"].min() >= 1
-    assert set(summary["segment"]).issubset(
-        {"power_users", "engaged_buyers", "active_browsers", "casual_visitors"}
-    )
+    assert summary["segment"].is_unique
+    bases = ("power_users", "engaged_buyers", "active_browsers", "casual_visitors")
+    assert all(s.startswith(bases) for s in summary["segment"])
+
+
+def _summary(rows):
+    cols = ["cluster", "n_users", "views_28d", "active_days_28d",
+            "purchase_count", "revenue_dollars"]
+    return pd.DataFrame(rows, columns=cols)
+
+
+def test_label_clusters_gives_distinct_names_when_rules_collide():
+    # Two buyer clusters (the default-data shape) plus a revenue tie at the top.
+    summary = _summary([
+        (0, 100, 30.0, 20.0, 6.0, 200.0),
+        (1, 100, 30.0, 20.0, 6.0, 200.0),
+        (2, 300, 20.0, 15.0, 3.0, 100.0),
+        (3, 600, 10.0, 9.0, 1.4, 40.0),
+        (4, 900, 4.0, 3.0, 0.3, 9.0),
+    ])
+    out = label_clusters(summary)
+    assert out["segment"].is_unique
+    names = dict(zip(out["cluster"], out["segment"], strict=True))
+    assert names == {
+        0: "power_users",
+        1: "engaged_buyers_high",
+        2: "engaged_buyers_mid",
+        3: "engaged_buyers_low",
+        4: "casual_visitors",
+    }
