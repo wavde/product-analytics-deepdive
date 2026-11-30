@@ -9,8 +9,9 @@ Standardizes, fits k-means with k=4, prints cluster centroids and sizes.
 Why k=4?
     A starting point, not a validated choice. On the default case 01 data it
     yields one power-user cluster, two buyer clusters that differ mainly in
-    activity (both named engaged_buyers by ``label_clusters``) and one casual
-    cluster; no cluster gets the active_browsers name. For a shipped
+    activity (``label_clusters`` names them engaged_buyers_high and
+    engaged_buyers_low) and one casual cluster; no cluster gets the
+    active_browsers name. For a shipped
     segmentation we'd validate k via silhouette/elbow + business
     interpretability, not blind selection.
 """
@@ -89,19 +90,44 @@ def cluster_summary(labelled: pd.DataFrame) -> pd.DataFrame:
                     "purchase_count", "revenue_dollars"]]
 
 
+def _tier_suffixes(n: int) -> list[str]:
+    if n == 2:
+        return ["high", "low"]
+    if n == 3:
+        return ["high", "mid", "low"]
+    return [f"tier{i}" for i in range(1, n + 1)]
+
+
 def label_clusters(summary: pd.DataFrame) -> pd.DataFrame:
-    """Heuristic naming so the table reads like a memo, not numbers."""
-    out = summary.copy()
-    max_revenue = out["revenue_dollars"].max()
-    names = []
-    for _, row in out.iterrows():
-        if row["revenue_dollars"] == max_revenue:
-            names.append("power_users")
+    """Heuristic naming so the table reads like a memo, not numbers.
+
+    Every cluster gets a distinct name. Exactly one cluster (highest revenue,
+    ties broken by lowest cluster id) is ``power_users``. The rest get a base
+    name from simple rules. When several clusters share a base name, each one
+    gets a suffix ranked by revenue, e.g. ``engaged_buyers_high`` and
+    ``engaged_buyers_low``.
+    """
+    out = (
+        summary.sort_values(["revenue_dollars", "cluster"], ascending=[False, True])
+        .reset_index(drop=True)
+    )
+    base = []
+    for i, row in out.iterrows():
+        if i == 0:
+            base.append("power_users")
         elif row["purchase_count"] >= 1:
-            names.append("engaged_buyers")
+            base.append("engaged_buyers")
         elif row["active_days_28d"] >= 5:
-            names.append("active_browsers")
+            base.append("active_browsers")
         else:
-            names.append("casual_visitors")
+            base.append("casual_visitors")
+
+    names = list(base)
+    for name in dict.fromkeys(base):
+        positions = [i for i, b in enumerate(base) if b == name]
+        if len(positions) > 1:
+            for pos, suffix in zip(positions, _tier_suffixes(len(positions)), strict=True):
+                names[pos] = f"{name}_{suffix}"
+
     out.insert(1, "segment", names)
     return out

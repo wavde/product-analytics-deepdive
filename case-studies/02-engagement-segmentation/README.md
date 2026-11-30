@@ -4,7 +4,7 @@
 
 ## TL;DR
 
-Combine **RFM** (interpretable, ops-friendly) with **k-means on engagement features** (data-driven, captures non-linear groupings) for a defensible segmentation. Top revenue decile drives ~32% of total revenue. The L-28 power-user curve is not bimodal: it falls steadily from 8.7% of active users at L=1 to 0.02% at L=28, with only 4.2% at L ≥ 20. With k=4, k-means finds one small power-user cluster, two buyer clusters that differ mostly in how active they are (the naming heuristic calls both *engaged buyers*), and a large *casual visitors* cluster. No cluster gets the *active browsers* name.
+Combine **RFM** (interpretable, ops-friendly) with **k-means on engagement features** (data-driven, captures non-linear groupings) for a defensible segmentation. Top revenue decile drives ~32% of total revenue. The L-28 power-user curve is not bimodal: it falls steadily from 8.7% of active users at L=1 to 0.02% at L=28, with only 4.2% at L ≥ 20. With k=4, k-means finds one small power-user cluster, two buyer clusters that differ mostly in how active they are (*engaged buyers high* and *engaged buyers low*), and a large *casual visitors* cluster. No cluster gets the *active browsers* name.
 
 ## Why two methods, not one
 
@@ -39,10 +39,12 @@ Four standardized features per active user:
 `views_28d, active_days_28d, purchase_count, revenue_cents`
 
 Fit k=4 with `random_state=0`. Centroids are translated to business names heuristically:
-- `power_users`: highest-revenue cluster
+- `power_users`: highest-revenue cluster (exactly one; a revenue tie goes to the lowest cluster id)
 - `engaged_buyers`: ≥1 purchase
 - `active_browsers`: ≥5 active days, no purchase
 - `casual_visitors`: everyone else
+
+Every cluster gets a distinct name. If two or more clusters land on the same base name, each gets a suffix ranked by revenue: `_high` and `_low` for two, `_high`, `_mid` and `_low` for three.
 
 ## How to reproduce
 
@@ -63,11 +65,11 @@ Bottom five deciles combined contribute ~17%.
 
 === K-means engagement segmentation (k=4) ===
 The naming heuristic labels the four clusters (18,574 active users):
-  power_users     : 851 users (4.6%), top revenue, ~20 active days, ~6.3 purchases
-  engaged_buyers  : 3,135 users (16.9%), ~15 active days, ~3.3 purchases
-  engaged_buyers  : 6,043 users (32.5%), ~9 active days, ~1.4 purchases
-  casual_visitors : 8,545 users (46.0%, the largest group but not a majority),
-                    ~3.4 active days, ~0.3 purchases
+  power_users         : 851 users (4.6%), top revenue, ~20 active days, ~6.3 purchases
+  engaged_buyers_high : 3,135 users (16.9%), ~15 active days, ~3.3 purchases
+  engaged_buyers_low  : 6,043 users (32.5%), ~9 active days, ~1.4 purchases
+  casual_visitors     : 8,545 users (46.0%, the largest group but not a majority),
+                        ~3.4 active days, ~0.3 purchases
 No cluster is labelled active_browsers: three clusters average >= 1 purchase,
 and the fourth averages under 5 active days.
 ```
