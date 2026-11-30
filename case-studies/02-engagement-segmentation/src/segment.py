@@ -7,10 +7,12 @@ Pulls four engagement features per active user from DuckDB:
 Standardizes, fits k-means with k=4, prints cluster centroids and sizes.
 
 Why k=4?
-    Empirically separates: dormant / casual / engaged / power user.
-    Higher k tends to over-fragment with these 4 features; lower k collapses
-    casual + engaged. For a shipped segmentation we'd validate k via
-    silhouette/elbow + business interpretability, not blind selection.
+    A starting point, not a validated choice. On the default case 01 data it
+    yields one power-user cluster, two buyer clusters that differ mainly in
+    activity (both named engaged_buyers by ``label_clusters``) and one casual
+    cluster; no cluster gets the active_browsers name. For a shipped
+    segmentation we'd validate k via silhouette/elbow + business
+    interpretability, not blind selection.
 """
 
 from __future__ import annotations
@@ -45,7 +47,7 @@ features AS (
     WHERE e.event_time >= w.window_start
     GROUP BY e.user_id
 )
-SELECT * FROM features WHERE views_28d > 0
+SELECT * FROM features WHERE views_28d > 0 ORDER BY user_id
 """
 
 

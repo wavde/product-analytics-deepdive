@@ -62,16 +62,17 @@ Top three deciles contribute ~65% cumulative.
 Bottom five deciles combined contribute ~17%.
 
 === K-means engagement segmentation (k=4) ===
-The naming heuristic labels the four clusters:
-  power_users     : top-revenue cluster, ~4.6-4.7% of users, ~20 active days, ~6.3 purchases
-  engaged_buyers  : ~17% of users, ~15 active days, ~3.3 purchases
-  engaged_buyers  : ~32% of users, ~9 active days, ~1.4 purchases
-  casual_visitors : largest group (~46%, not a majority), ~3.4 active days, ~0.3 purchases
+The naming heuristic labels the four clusters (18,574 active users):
+  power_users     : 851 users (4.6%), top revenue, ~20 active days, ~6.3 purchases
+  engaged_buyers  : 3,135 users (16.9%), ~15 active days, ~3.3 purchases
+  engaged_buyers  : 6,043 users (32.5%), ~9 active days, ~1.4 purchases
+  casual_visitors : 8,545 users (46.0%, the largest group but not a majority),
+                    ~3.4 active days, ~0.3 purchases
 No cluster is labelled active_browsers: three clusters average >= 1 purchase,
 and the fourth averages under 5 active days.
 ```
 
-Cluster sizes move by a few dozen users between runs, because the feature query returns users in no fixed order and k-means initialisation depends on row order.
+The feature query orders users by `user_id`, so k-means sees the same input order and these numbers are stable from run to run.
 
 ## Limitations & what I'd do next
 
